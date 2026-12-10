@@ -121,3 +121,19 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media(max-width:390px) { .nav nav { gap: 10px; } .nav { gap: 9px; } .instrument-head,.instrument-foot { padding: 10px; } h1 { font-size: 12.8vw; } .brandmark { width: 30px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
+
+/* The signal display and project gallery share a soft backlight. */
+.hero { position:relative; isolation:isolate }
+.hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 76% 46%,#7160cb28,transparent 59%),radial-gradient(ellipse at 14% 82%,#43cbb80c,transparent 45%) }
+.instrument { box-shadow:0 20px 65px #0005,0 0 42px #8878ff16 }
+.stack-section { padding:clamp(36px,5vw,72px) 0; border-top:1px solid var(--line) }
+.stack-section h2 { margin:0 0 24px }
+.stack-group { display:grid; grid-template-columns:minmax(9rem,1fr) 3fr; align-items:center; padding:16px clamp(12px,2vw,28px); border:1px solid var(--line); background:linear-gradient(105deg,#1c1d30,#101720); border-radius:14px; margin:8px 0 }
+.stack-group h3 { font-size:1rem; margin:0; color:#d8d1f4 }
+.stack-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); align-items:center }
+.stack-grid a { display:grid; place-items:center; border-radius:10px }
+.stack-grid img { width:100%; height:74px; display:block }
+.stack-grid a:hover,.stack-grid a:focus-visible { background:#ffffff0b }
+@media (prefers-reduced-motion:no-preference) { .cards article,.stack-grid a {transition:transform .2s,box-shadow .2s} .cards article:hover,.stack-grid a:hover {transform:translateY(-3px);box-shadow:0 10px 28px #0003} }
+@media(max-width:760px){.stack-group{grid-template-columns:1fr;gap:14px}.stack-group h3{margin-left:6px}}
+@media(max-width:520px){.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}}
